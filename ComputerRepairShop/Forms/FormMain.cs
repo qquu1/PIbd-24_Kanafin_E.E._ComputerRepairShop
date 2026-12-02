@@ -2,8 +2,11 @@
 using ComputerRepairShop.Forms.Devices;
 using ComputerRepairShop.Forms.Employees;
 using ComputerRepairShop.Forms.Orders;
+using ComputerRepairShop.Forms.Reports; // Обязательно для новых форм
 using ComputerRepairShop.Forms.SpareParts;
 using ComputerRepairShop.Forms.Warehouses;
+using System;
+using System.Windows.Forms;
 using Unity;
 
 namespace ComputerRepairShop.Forms
@@ -37,6 +40,16 @@ namespace ComputerRepairShop.Forms
         private void RepairOrdersToolStripMenuItem_Click(object sender, EventArgs e)
             => SafeOpen(() => _container.Resolve<FormRepairOrders>().ShowDialog());
 
+        // Обработчики для отчетов
+        private void WordReportToolStripMenuItem_Click(object sender, EventArgs e)
+            => SafeOpen(() => _container.Resolve<FormWordReport>().ShowDialog());
+
+        private void ExcelReportToolStripMenuItem_Click(object sender, EventArgs e)
+            => SafeOpen(() => _container.Resolve<FormExcelReport>().ShowDialog());
+
+        private void PdfReportToolStripMenuItem_Click(object sender, EventArgs e)
+            => SafeOpen(() => _container.Resolve<FormPdfReport>().ShowDialog());
+
         private static void SafeOpen(Action action)
         {
             try { action(); }
@@ -48,7 +61,6 @@ namespace ComputerRepairShop.Forms
 
         private void FormMain_Load(object sender, EventArgs e)
         {
-
         }
     }
 }

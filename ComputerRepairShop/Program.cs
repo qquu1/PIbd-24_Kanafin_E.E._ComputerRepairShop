@@ -1,5 +1,7 @@
 using ComputerRepairShop.Data;
 using ComputerRepairShop.Forms;
+using ComputerRepairShop.Forms.Reports;
+using ComputerRepairShop.Reports;
 using ComputerRepairShop.Repositories;
 using ComputerRepairShop.Repositories.Implementations;
 using Microsoft.Extensions.Configuration;
@@ -59,6 +61,17 @@ namespace ComputerRepairShop
             container.RegisterType<ISparePartRepository, SparePartRepository>(new TransientLifetimeManager());
             container.RegisterType<IRepairOrderRepository, RepairOrderRepository>(new TransientLifetimeManager());
             container.RegisterType<IWarehouseRepository, WarehouseRepository>(new TransientLifetimeManager());
+
+
+            container.RegisterType<IWordReportService, WordReportService>(new TransientLifetimeManager());
+            container.RegisterType<IExcelReportService, ExcelReportService>(new TransientLifetimeManager());
+            container.RegisterType<IPdfReportService, PdfReportService>(new TransientLifetimeManager());
+
+
+
+            container.RegisterType<FormWordReport>(new TransientLifetimeManager());
+            container.RegisterType<FormExcelReport>(new TransientLifetimeManager());
+            container.RegisterType<FormPdfReport>(new TransientLifetimeManager());
 
             return container;
         }
