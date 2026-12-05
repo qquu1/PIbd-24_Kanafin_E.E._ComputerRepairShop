@@ -64,7 +64,7 @@ namespace ComputerRepairShop.Repositories.Implementations
         }
 
         /// <summary>
-        /// Создание заказа вместе со списком запчастей (связь «многие-ко-многим»)
+        /// Создание заказа вместе со списком запчастей
         /// выполняется в одной транзакции.
         /// </summary>
         public void CreateRepairOrder(RepairOrder order)

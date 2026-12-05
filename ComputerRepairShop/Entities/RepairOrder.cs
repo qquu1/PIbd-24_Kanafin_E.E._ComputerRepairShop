@@ -45,7 +45,7 @@ namespace ComputerRepairShop.Entities
         public decimal TotalCost { get; private set; }
 
         /// <summary>
-        /// Связь с запчастями через промежуточную таблицу OrderSpareParts.
+        /// Связь с запчастями через промежуточную таблицу
         /// </summary>
         [Browsable(false)]
         public ICollection<OrderSparePart> OrderSpareParts { get; private set; } = new List<OrderSparePart>();

@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace ComputerRepairShop.Entities
 {
     /// <summary>
-    /// Промежуточная таблица связи «многие-ко-многим» между заказом на ремонт и запчастями.
+    /// Промежуточная таблица связи многие-ко-многим между заказом на ремонт и запчастями.
     /// </summary>
     public class OrderSparePart
     {

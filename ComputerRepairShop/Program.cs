@@ -64,7 +64,7 @@ namespace ComputerRepairShop
         }
 
         /// <summary>
-        /// Создание фабрики логгеров Serilog по настройкам из appsettings.json.
+        /// cоздание фабрики логгеров
         /// </summary>
         private static ILoggerFactory CreateLoggerFactory()
         {
