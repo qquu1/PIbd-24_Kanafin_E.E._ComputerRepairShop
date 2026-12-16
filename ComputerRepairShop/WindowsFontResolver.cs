@@ -16,8 +16,7 @@ namespace ComputerRepairShop.Builders
 
         public FontResolverInfo? ResolveTypeface(string familyName, bool isBold, bool isItalic)
         {
-            // Для простоты и надежности отдаем Arial (он всегда есть в Windows и поддерживает кириллицу)
-            // либо Segoe UI, если указан он
+
             string name = familyName.ToLower();
 
             if (name.Contains("segoe"))
@@ -28,7 +27,6 @@ namespace ComputerRepairShop.Builders
                 return new FontResolverInfo("segoeui.ttf");
             }
 
-            // По умолчанию возвращаем Arial (в том числе для резервного Courier New)
             if (isBold && isItalic) return new FontResolverInfo("arialbi.ttf");
             if (isBold) return new FontResolverInfo("arialbd.ttf");
             if (isItalic) return new FontResolverInfo("ariali.ttf");

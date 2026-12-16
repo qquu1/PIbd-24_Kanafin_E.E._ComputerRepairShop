@@ -2,7 +2,7 @@
 using ComputerRepairShop.Forms.Devices;
 using ComputerRepairShop.Forms.Employees;
 using ComputerRepairShop.Forms.Orders;
-using ComputerRepairShop.Forms.Reports; // Обязательно для новых форм
+using ComputerRepairShop.Forms.Reports; 
 using ComputerRepairShop.Forms.SpareParts;
 using ComputerRepairShop.Forms.Warehouses;
 using System;
@@ -40,7 +40,10 @@ namespace ComputerRepairShop.Forms
         private void RepairOrdersToolStripMenuItem_Click(object sender, EventArgs e)
             => SafeOpen(() => _container.Resolve<FormRepairOrders>().ShowDialog());
 
-        // Обработчики для отчетов
+
+
+
+
         private void WordReportToolStripMenuItem_Click(object sender, EventArgs e)
             => SafeOpen(() => _container.Resolve<FormWordReport>().ShowDialog());
 

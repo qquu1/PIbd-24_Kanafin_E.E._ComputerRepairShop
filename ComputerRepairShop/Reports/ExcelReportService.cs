@@ -1,6 +1,5 @@
 ﻿using ComputerRepairShop.Builders;
 using ComputerRepairShop.Data;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Linq;
@@ -20,18 +19,22 @@ namespace ComputerRepairShop.Reports
 
         public void GenerateReport(string filePath, DateTime startDate, DateTime endDate)
         {
+            _logger.LogInformation(
+                "Формирование Excel отчета. Период: {Start:dd.MM.yyyy} - {End:dd.MM.yyyy}, Путь: {Path}",
+                startDate, endDate, filePath);
+
             try
             {
                 var builder = new ExcelBuilder();
                 builder.AddTitle($"Отчет по ремонтам с {startDate:dd.MM.yyyy} по {endDate:dd.MM.yyyy}");
 
+    
                 var orders = _context.RepairOrders
-                    .Include(o => o.Device).ThenInclude(d => d.Client)
                     .Where(o => o.OrderDate >= startDate && o.OrderDate <= endDate)
                     .Select(o => new
                     {
                         o.Id,
-                        ClientName = o.Device.Client.FirstName + " " + o.Device.Client.LastName,
+                        ClientName = (o.Device.Client.FirstName + " " + o.Device.Client.LastName).Trim(),
                         DeviceModel = o.Device.Model,
                         o.OrderDate,
                         o.TotalCost
@@ -43,21 +46,56 @@ namespace ComputerRepairShop.Reports
                 {
                     builder.AddText("За указанный период заказов не найдено.");
                     builder.Save(filePath);
+
+                    _logger.LogInformation(
+                        "Excel отчет сформирован (нет данных). Период: {Start:dd.MM.yyyy} - {End:dd.MM.yyyy}, Путь: {Path}",
+                        startDate, endDate, filePath);
                     return;
                 }
 
-                builder.AddTable(orders, new[] { "ID", "Клиент", "Устройство", "Дата", "Стоимость" },
-                    o => new object[] { o.Id, o.ClientName, o.DeviceModel, o.OrderDate.ToString("dd.MM.yyyy"), o.TotalCost });
+                builder.AddTable(orders,
+                    new[] { "ID", "Клиент", "Устройство", "Дата", "Стоимость" },
+                    o => new object[]
+                    {
+                        o.Id,
+                        o.ClientName,
+                        o.DeviceModel,
+                        o.OrderDate.ToString("dd.MM.yyyy"),
+                        o.TotalCost
+                    });
+
+
+                var dailyTotals = orders
+                    .GroupBy(o => o.OrderDate.Date)
+                    .Select(g => new
+                    {
+                        Date = g.Key,
+                        Count = g.Count(),
+                        Total = g.Sum(x => x.TotalCost)
+                    })
+                    .OrderBy(x => x.Date)
+                    .ToList();
+
+                builder.AddText("Подытоги по дням:");
+                builder.AddTable(dailyTotals,
+                    new[] { "Дата", "Количество", "Сумма" },
+                    d => new object[] { d.Date.ToString("dd.MM.yyyy"), d.Count, d.Total });
+
 
                 decimal totalCost = orders.Sum(o => o.TotalCost);
                 builder.AddTotalRow("Итого:", new[] { totalCost });
 
                 builder.Save(filePath);
-                _logger.LogInformation("Excel отчет сформирован: {Path}", filePath);
+
+                _logger.LogInformation(
+                    "Excel отчет успешно сформирован: {Path}. Период: {Start:dd.MM.yyyy} - {End:dd.MM.yyyy}, Заказов: {Count}, Сумма: {Total}",
+                    filePath, startDate, endDate, orders.Count, totalCost);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Ошибка Excel отчета");
+                _logger.LogError(ex,
+                    "Ошибка формирования Excel отчета. Период: {Start:dd.MM.yyyy} - {End:dd.MM.yyyy}, Путь: {Path}",
+                    startDate, endDate, filePath);
                 throw;
             }
         }

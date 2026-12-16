@@ -1,8 +1,6 @@
-﻿using ComputerRepairShop.Builders; 
+﻿using ComputerRepairShop.Builders;
 using ComputerRepairShop.Data;
-using ComputerRepairShop.Entities.Enums;
-using ComputerRepairShop.Extensions; 
-using Microsoft.EntityFrameworkCore;
+using ComputerRepairShop.Extensions;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
@@ -23,40 +21,50 @@ namespace ComputerRepairShop.Reports
 
         public void GenerateReport(string filePath, DateTime targetDate)
         {
+            _logger.LogInformation(
+                "Формирование PDF отчета. Дата: {Date:dd.MM.yyyy}, Путь: {Path}",
+                targetDate, filePath);
+
             try
             {
                 var builder = new PdfBuilder();
                 builder.AddTitle($"Распределение запчастей на {targetDate:dd.MM.yyyy}");
 
+
                 var rawData = _context.OrderSpareParts
-                    .Include(osp => osp.RepairOrder)
-                    .Include(osp => osp.SparePart)
                     .Where(osp => osp.RepairOrder.OrderDate.Date == targetDate.Date)
                     .GroupBy(osp => osp.SparePart.PartCategory)
                     .Select(g => new { Category = g.Key, TotalCount = g.Sum(x => x.Count) })
                     .ToList();
 
-                var chartData = new Dictionary<string, double>();
-                foreach (var item in rawData)
-                {
-                    string categoryName = item.Category.GetDescription();
-                    chartData[categoryName] = item.TotalCount;
-                }
+
+                var chartData = rawData.ToDictionary(
+                    item => item.Category.GetDescription(),
+                    item => (double)item.TotalCount);
 
                 if (!chartData.Any())
                 {
                     builder.AddText("Нет данных за выбранную дату.");
                     builder.Save(filePath);
+
+                    _logger.LogInformation(
+                        "PDF отчет сформирован (нет данных). Дата: {Date:dd.MM.yyyy}, Путь: {Path}",
+                        targetDate, filePath);
                     return;
                 }
 
                 builder.AddPieChart("Запчасти по категориям", chartData);
                 builder.Save(filePath);
-                _logger.LogInformation("PDF отчет сформирован: {Path}", filePath);
+
+                _logger.LogInformation(
+                    "PDF отчет успешно сформирован: {Path}. Дата: {Date:dd.MM.yyyy}, Категорий: {Count}",
+                    filePath, targetDate, chartData.Count);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Ошибка PDF отчета");
+                _logger.LogError(ex,
+                    "Ошибка формирования PDF отчета. Дата: {Date:dd.MM.yyyy}, Путь: {Path}",
+                    targetDate, filePath);
                 throw;
             }
         }
