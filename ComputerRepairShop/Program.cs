@@ -1,17 +1,86 @@
+using ComputerRepairShop.Data;
+using ComputerRepairShop.Forms;
+using ComputerRepairShop.Repositories;
+using ComputerRepairShop.Repositories.Implementations;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using Unity;
+using Unity.Lifetime;
+using Unity.Microsoft.Logging;
+
 namespace ComputerRepairShop
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+
+            var loggerFactory = CreateLoggerFactory();
+
+            AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+                Log.Fatal(args.ExceptionObject as Exception, "Необработанное исключение");
+
+            Log.Information("Запуск приложения учёта ремонта компьютерной техники");
+
+            try
+            {
+                var container = CreateContainer(loggerFactory);
+                Application.Run(container.Resolve<FormMain>());
+            }
+            catch (Exception ex)
+            {
+                Log.Fatal(ex, "Критическая ошибка при запуске приложения");
+                MessageBox.Show(ex.Message, "Критическая ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Log.Information("Завершение работы приложения");
+                Log.CloseAndFlush();
+            }
+        }
+
+        /// <summary>
+        /// Настройка
+        /// </summary>
+        private static IUnityContainer CreateContainer(ILoggerFactory loggerFactory)
+        {
+            var container = new UnityContainer();
+
+            container.AddExtension(new LoggingExtension(loggerFactory));
+
+            container.RegisterType<DataContext>(new TransientLifetimeManager());
+
+            container.RegisterType<IClientRepository, ClientRepository>(new TransientLifetimeManager());
+            container.RegisterType<IDeviceRepository, DeviceRepository>(new TransientLifetimeManager());
+            container.RegisterType<IEmployeeRepository, EmployeeRepository>(new TransientLifetimeManager());
+            container.RegisterType<ISparePartRepository, SparePartRepository>(new TransientLifetimeManager());
+            container.RegisterType<IRepairOrderRepository, RepairOrderRepository>(new TransientLifetimeManager());
+            container.RegisterType<IWarehouseRepository, WarehouseRepository>(new TransientLifetimeManager());
+
+            return container;
+        }
+
+        /// <summary>
+        /// cоздание фабрики логгеров
+        /// </summary>
+        private static ILoggerFactory CreateLoggerFactory()
+        {
+            var configuration = new ConfigurationBuilder()
+                .SetBasePath(AppContext.BaseDirectory)
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .Build();
+
+            Log.Logger = new LoggerConfiguration()
+                .ReadFrom.Configuration(configuration)
+                .CreateLogger();
+
+            var loggerFactory = new LoggerFactory();
+            loggerFactory.AddSerilog(Log.Logger);
+
+            return loggerFactory;
         }
     }
 }
