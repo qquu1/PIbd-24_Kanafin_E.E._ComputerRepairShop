@@ -45,7 +45,7 @@ namespace ComputerRepairShop
         }
 
         /// <summary>
-        /// Настройка IoC-контейнера: DataContext, репозитории и логирование.
+        /// Настройка
         /// </summary>
         private static IUnityContainer CreateContainer(ILoggerFactory loggerFactory)
         {
@@ -54,7 +54,7 @@ namespace ComputerRepairShop
             container.AddExtension(new LoggingExtension(loggerFactory));
 
             container.RegisterType<DataContext>(new TransientLifetimeManager());
-            // Репозитории.
+
             container.RegisterType<IClientRepository, ClientRepository>(new TransientLifetimeManager());
             container.RegisterType<IDeviceRepository, DeviceRepository>(new TransientLifetimeManager());
             container.RegisterType<IEmployeeRepository, EmployeeRepository>(new TransientLifetimeManager());
@@ -77,7 +77,7 @@ namespace ComputerRepairShop
         }
 
         /// <summary>
-        /// Создание фабрики логгеров Serilog по настройкам из appsettings.json.
+        /// cоздание фабрики логгеров
         /// </summary>
         private static ILoggerFactory CreateLoggerFactory()
         {

@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace ComputerRepairShop.Entities
 {
     /// <summary>
-    /// Клиент сервисного центра.
+    /// Клиент сервисного центра
     /// </summary>
     public class Client
     {
@@ -29,7 +29,7 @@ namespace ComputerRepairShop.Entities
         public string Phone { get; private set; } = string.Empty;
 
         /// <summary>
-        /// Один клиент — много устройств (связь один-ко-многим).
+        /// Один клиент — много устройств
         /// </summary>
         [Browsable(false)]
         public ICollection<Device> Devices { get; private set; } = new List<Device>();

@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace ComputerRepairShop.Entities
 {
     /// <summary>
-    /// Склад.
+    /// Склад
     /// </summary>
     public class Warehouse
     {
@@ -33,7 +33,7 @@ namespace ComputerRepairShop.Entities
         public int AvailablePlaces => Capacity - OccupiedPlaces;
 
         /// <summary>
-        /// Один склад — много заказов на ремонт.
+        /// Один склад — много заказов на ремонт
         /// </summary>
         [Browsable(false)]
         public ICollection<RepairOrder> RepairOrders { get; private set; } = new List<RepairOrder>();

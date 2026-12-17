@@ -6,7 +6,7 @@ using ComputerRepairShop.Entities.Enums;
 namespace ComputerRepairShop.Entities
 {
     /// <summary>
-    /// Запчасть (комплектующий).
+    /// Запчасть 
     /// </summary>
     public class SparePart
     {
@@ -26,7 +26,7 @@ namespace ComputerRepairShop.Entities
         public PartCategory PartCategory { get; private set; }
 
         /// <summary>
-        /// Связь с заказами через промежуточную таблицу OrderSpareParts.
+        /// Связь с заказами через промежуточную таблицу 
         /// </summary>
         [Browsable(false)]
         public ICollection<OrderSparePart> OrderSpareParts { get; private set; } = new List<OrderSparePart>();

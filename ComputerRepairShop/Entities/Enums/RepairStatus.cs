@@ -1,6 +1,6 @@
 ﻿namespace ComputerRepairShop.Entities.Enums
 {
-  
+
     public enum RepairStatus
     {
         None = 0,

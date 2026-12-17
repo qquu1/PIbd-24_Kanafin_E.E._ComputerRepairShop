@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 namespace ComputerRepairShop.Data
 {
     /// <summary>
-    /// Контекст базы данных (Code First) для работы через Entity Framework Core.
+    /// Контекст базы данных
     /// </summary>
     public class DataContext : DbContext
     {
