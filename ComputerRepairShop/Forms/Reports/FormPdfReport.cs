@@ -12,7 +12,7 @@ namespace ComputerRepairShop.Forms.Reports
         {
             InitializeComponent();
             _reportService = reportService ?? throw new ArgumentNullException(nameof(reportService));
-            dateTimePickerDate.Value = DateTime.Now; // По умолчанию сегодня
+            dateTimePickerDate.Value = DateTime.Now; 
         }
 
         private void buttonGenerate_Click(object sender, EventArgs e)

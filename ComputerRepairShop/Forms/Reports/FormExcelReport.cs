@@ -13,7 +13,7 @@ namespace ComputerRepairShop.Forms.Reports
             InitializeComponent();
             _reportService = reportService ?? throw new ArgumentNullException(nameof(reportService));
 
-            // По умолчанию: начало месяца - конец текущего дня
+   
             dateTimePickerStart.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
             dateTimePickerEnd.Value = DateTime.Now;
         }
@@ -21,7 +21,7 @@ namespace ComputerRepairShop.Forms.Reports
         private void buttonGenerate_Click(object sender, EventArgs e)
         {
             var startDate = dateTimePickerStart.Value.Date;
-            var endDate = dateTimePickerEnd.Value.Date.AddDays(1).AddSeconds(-1); // Включаем весь последний день
+            var endDate = dateTimePickerEnd.Value.Date.AddDays(1).AddSeconds(-1); 
 
             if (startDate > endDate)
             {
