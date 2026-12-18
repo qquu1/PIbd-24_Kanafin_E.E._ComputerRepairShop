@@ -14,6 +14,11 @@
         private ToolStripMenuItem menuRepairOrders;
         private ToolStripMenuItem menuReports;
 
+        // Новые пункты меню для отчетов
+        private ToolStripMenuItem menuReportWord;
+        private ToolStripMenuItem menuReportExcel;
+        private ToolStripMenuItem menuReportPdf;
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null)) components.Dispose();
@@ -33,6 +38,12 @@
             menuOperations = new ToolStripMenuItem();
             menuRepairOrders = new ToolStripMenuItem();
             menuReports = new ToolStripMenuItem();
+
+            // Инициализация новых пунктов
+            menuReportWord = new ToolStripMenuItem();
+            menuReportExcel = new ToolStripMenuItem();
+            menuReportPdf = new ToolStripMenuItem();
+
             menuStripMain.SuspendLayout();
             SuspendLayout();
             // 
@@ -104,9 +115,31 @@
             // 
             // menuReports
             // 
+            menuReports.DropDownItems.AddRange(new ToolStripItem[] { menuReportWord, menuReportExcel, menuReportPdf });
             menuReports.Name = "menuReports";
             menuReports.Size = new Size(73, 24);
             menuReports.Text = "Отчеты";
+            // 
+            // menuReportWord
+            // 
+            menuReportWord.Name = "menuReportWord";
+            menuReportWord.Size = new Size(218, 26);
+            menuReportWord.Text = "Справочники в Word";
+            menuReportWord.Click += WordReportToolStripMenuItem_Click;
+            // 
+            // menuReportExcel
+            // 
+            menuReportExcel.Name = "menuReportExcel";
+            menuReportExcel.Size = new Size(218, 26);
+            menuReportExcel.Text = "Ремонты в Excel";
+            menuReportExcel.Click += ExcelReportToolStripMenuItem_Click;
+            // 
+            // menuReportPdf
+            // 
+            menuReportPdf.Name = "menuReportPdf";
+            menuReportPdf.Size = new Size(218, 26);
+            menuReportPdf.Text = "Диаграмма в PDF";
+            menuReportPdf.Click += PdfReportToolStripMenuItem_Click;
             // 
             // FormMain
             // 
